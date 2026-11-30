@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powers &amp; Their Properties — Collaborative Team Lab</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #a78bfa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 36%),
+                  radial-gradient(circle at bottom left, rgba(167, 139, 250, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #09111e;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #061322;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #06210f;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #261702;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    /* Lobby */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="text"], select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .team-presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .team-chip {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .team-chip.selected {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    /* Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-value { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+
+    .problem-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .p-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .p-pill.active {
+      background: var(--primary);
+      color: #061322;
+      border-color: var(--primary);
+    }
+
+    .p-pill.solved {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    .question-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .prop-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: rgba(167, 139, 250, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .math-expr {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 8px 0 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .answer-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .answer-row input {
+      flex: 1;
+    }
+
+    .feedback-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback-banner.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+    }
+
+    .feedback-banner.err {
+      display: block;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .leaderboard-item.mine {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .chat-box {
+      height: 220px;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      background: var(--surface-2);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .chat-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .formula-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .formula-card strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    /* Reflection & Teacher View */
+    .rating-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rate-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .rate-btn.active {
+      background: var(--primary);
+      color: #061322;
+      border-color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">xⁿ</div>
+        <div>
+          <h1>Powers &amp; Their Properties</h1>
+          <p>Collaborative Team Problem Lab &amp; Exit Reflection</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pill"><span class="dot"></span> Room: <strong id="topRoomCode">7A-POWERS</strong></span>
+        <span class="pill hidden" id="topTeamPill">Team: <strong id="topTeamName">—</strong></span>
+        <button class="btn-secondary" id="btnSwitchView">Teacher Dashboard</button>
+        <button class="btn-secondary hidden" id="btnLeaveRoom">Leave Team</button>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section id="lobbyView" class="lobby-grid">
+      <div class="card">
+        <div class="card-title">Join a Collaborative Team</div>
+        <p class="muted" style="margin-bottom:14px;">
+          Work together with teammates on 12 problems covering all 6 exponent laws. Solved tasks boost your shared team score!
+        </p>
+
+        <div class="field">
+          <label for="studentName">Your Name</label>
+          <input type="text" id="studentName" placeholder="e.g., Amina K." maxlength="30" />
+        </div>
+
+        <div class="field">
+          <label for="classCode">Class / Room Code</label>
+          <input type="text" id="classCode" value="7A-POWERS" maxlength="20" />
+        </div>
+
+        <div class="field">
+          <label>Select a Team</label>
+          <div class="team-presets" id="teamPresets"></div>
+        </div>
+
+        <div class="field">
+          <label for="customTeam">Or Create a Custom Team Name</label>
+          <input type="text" id="customTeam" placeholder="e.g., Exponent Wizards" maxlength="28" />
+        </div>
+
+        <button class="btn-primary" style="width:100%;" id="btnJoinTeam">Enter Team Workspace</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">How the Team Lab Works</div>
+        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:10px; font-size:0.92rem;">
+          <li><strong>Shared Team Progress:</strong> When any member solves a problem, points and streak bonuses update for the whole team.</li>
+          <li><strong>Step-by-Step Hints:</strong> Stuck on a rule? Request a hint or ask your teammates in the live team chat.</li>
+          <li><strong>All 6 Exponent Properties:</strong> Product of powers, quotient of powers, power of a power, power of a product, zero exponent, and negative exponent.</li>
+          <li><strong>End-of-Lesson Reflection:</strong> Submit your confidence rating and reflection before finishing class.</li>
+        </ul>
+
+        <div class="card-title" style="margin-top:20px;">Exponent Properties Reference</div>
+        <div class="formula-grid">
+          <div class="formula-card"><strong>Product Rule</strong>aᵐ · aⁿ = aᵐ⁺ⁿ</div>
+          <div class="formula-card"><strong>Quotient Rule</strong>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</div>
+          <div class="formula-card"><strong>Power of a Power</strong>(aᵐ)ⁿ = aᵐⁿ</div>
+          <div class="formula-card"><strong>Power of a Product</strong>(ab)ⁿ = aⁿbⁿ</div>
+          <div class="formula-card"><strong>Zero Exponent</strong>a⁰ = 1 (a ≠ 0)</div>
+          <div class="formula-card"><strong>Negative Exponent</strong>a⁻ⁿ = 1 / aⁿ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT WORKSPACE -->
+    <section id="workspaceView" class="workspace hidden">
+      <div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-label">Team Score</div>
+              <div class="stat-value" id="statScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Solved</div>
+              <div class="stat-value" id="statSolved">0 / 12</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Team Streak</div>
+              <div class="stat-value" id="statStreak">0 🔥</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Accuracy</div>
+              <div class="stat-value" id="statAccuracy">100%</div>
+            </div>
+          </div>
+
+          <div class="problem-nav" id="problemNav"></div>
+
+          <div class="question-box">
+            <span class="prop-tag" id="qProperty">Product Rule</span>
+            <div class="muted" id="qPrompt">Simplify and write as a single power or exact expression:</div>
+            <div class="math-expr" id="qExpression">2³ · 2⁴</div>
+            <div class="muted" id="qFormatHint">Format examples: 2^7, x^6, 1/9, 1</div>
+
+            <div class="answer-row">
+              <input type="text" id="answerInput" placeholder="Type your answer (e.g., 2^7)" autocomplete="off" />
+              <button class="btn-primary" id="btnSubmitAnswer">Submit</button>
+              <button class="btn-warning" id="btnHint">Hint</button>
+            </div>
+
+            <div class="feedback-banner" id="feedbackBanner"></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:10px;">
+            <button class="btn-secondary" id="btnPrevQ">← Previous</button>
+            <button class="btn-secondary" id="btnNextQ">Next →</button>
+          </div>
+        </div>
+
+        <!-- EXIT REFLECTION -->
+        <div class="card" id="reflectionCard">
+          <div class="card-title">End-of-Lesson Exit Reflection</div>
+          <p class="muted" style="margin-bottom:12px;">
+            Share how confident you feel with exponent properties today before wrapping up.
+          </p>
+
+          <div class="field">
+            <label>Confidence Rating (1 = Needs Practice, 5 = Mastered)</label>
+            <div class="rating-group" id="ratingGroup">
+              <button type="button" class="rate-btn" data-val="1">1</button>
+              <button type="button" class="rate-btn" data-val="2">2</button>
+              <button type="button" class="rate-btn" data-val="3">3</button>
+              <button type="button" class="rate-btn" data-val="4">4</button>
+              <button type="button" class="rate-btn active" data-val="5">5</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reflectionText">Which property felt easiest or trickiest today?</label>
+            <textarea id="reflectionText" rows="2" placeholder="Write a short reflection..."></textarea>
+          </div>
+
+          <button class="btn-success" id="btnSaveReflection">Submit Exit Reflection</button>
+          <span class="muted" id="reflectionStatus" style="margin-left:10px;"></span>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="card">
+          <div class="card-title">
+            <span>Live Team Leaderboard</span>
+            <button class="btn-secondary" style="padding:6px 10px; font-size:0.78rem;" id="btnSimPeer">+1 Peer Solve</button>
+          </div>
+          <div id="leaderboardList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Team Chat</div>
+          <div class="chat-box" id="chatBox"></div>
+          <div class="answer-row" style="margin-top:0;">
+            <input type="text" id="chatInput" placeholder="Share a step or idea with your team..." />
+            <button class="btn-primary" id="btnSendChat">Send</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Quick Formula Cheat Sheet</div>
+          <div class="formula-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="formula-card"><strong>Product</strong>aᵐ · aⁿ = aᵐ⁺ⁿ</div>
+            <div class="formula-card"><strong>Quotient</strong>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</div>
+            <div class="formula-card"><strong>Power-to-Power</strong>(aᵐ)ⁿ = aᵐⁿ</div>
+            <div class="formula-card"><strong>Zero / Neg</strong>a⁰=1, a⁻ⁿ=1/aⁿ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section id="teacherView" class="card hidden">
+      <div class="card-title">
+        <span>Teacher Overview — Room <span id="teacherRoomLabel">7A-POWERS</span></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-success" id="btnExportCsv">Export CSV</button>
+          <button class="btn-danger" id="btnResetRoom">Reset Room Data</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Active Teams</div>
+          <div class="stat-value" id="tActiveTeams">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Avg Team Score</div>
+          <div class="stat-value" id="tAvgScore">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Reflections Submitted</div>
+          <div class="stat-value" id="tReflectionsCount">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Avg Confidence</div>
+          <div class="stat-value" id="tAvgRating">—</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem; margin-top:14px;">Team Performance</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Members</th>
+            <th>Score</th>
+            <th>Solved</th>
+            <th>Accuracy</th>
+          </tr>
+        </thead>
+        <tbody id="teacherTeamsBody"></tbody>
+      </table>
+
+      <h3 style="font-size:1rem; margin-top:22px;">Student Exit Reflections</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Team</th>
+            <th>Confidence</th>
+            <th>Reflection</th>
+          </tr>
+        </thead>
+        <tbody id="teacherReflectionsBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const PRESET_TEAMS = [
+      { id: "alpha", name: "Team Alpha", color: "#38bdf8" },
+      { id: "beta", name: "Team Beta", color: "#a78bfa" },
+      { id: "gamma", name: "Team Gamma", color: "#34d399" },
+      { id: "delta", name: "Team Delta", color: "#fbbf24" }
+    ];
+
+    const PROBLEMS = [
+      { id: 1, prop: "Product Rule", expr: "2³ · 2⁴", answers: ["2^7", "128"], hint: "Keep base 2 and add the exponents: 3 + 4." },
+      { id: 2, prop: "Product Rule", expr: "x⁵ · x²", answers: ["x^7"], hint: "Add the exponents on x: 5 + 2." },
+      { id: 3, prop: "Quotient Rule", expr: "5⁷ ÷ 5³", answers: ["5^4", "625"], hint: "Keep base 5 and subtract exponents: 7 - 3." },
+      { id: 4, prop: "Quotient Rule", expr: "y⁸ / y²", answers: ["y^6"], hint: "Subtract the denominator exponent from the numerator: 8 - 2." },
+      { id: 5, prop: "Power of a Power", expr: "(3²)³", answers: ["3^6", "729"], hint: "Multiply the inner and outer exponents: 2 × 3." },
+      { id: 6, prop: "Power of a Power", expr: "(x⁴)²", answers: ["x^8"], hint: "Multiply 4 by 2." },
+      { id: 7, prop: "Power of a Product", expr: "(2x)³", answers: ["8x^3", "8*x^3"], hint: "Raise both 2 and x to the 3rd power: 2³ · x³." },
+      { id: 8, prop: "Power of a Product", expr: "(ab)⁴", answers: ["a^4b^4", "a^4*b^4"], hint: "Apply exponent 4 to both factors a and b." },
+      { id: 9, prop: "Zero Exponent", expr: "9⁰", answers: ["1"], hint: "Any non-zero number raised to the power of 0 equals 1." },
+      { id: 10, prop: "Zero Exponent", expr: "(4x²)⁰", answers: ["1"], hint: "The entire non-zero expression inside parentheses has exponent 0." },
+      { id: 11, prop: "Negative Exponent", expr: "3⁻²", answers: ["1/9", "3^-2"], hint: "a⁻ⁿ = 1 / aⁿ, so 3⁻² = 1 / 3²." },
+      { id: 12, prop: "Negative Exponent", expr: "x⁻⁴", answers: ["1/x^4", "x^-4"], hint: "Rewrite with a positive exponent in the denominator." }
+    ];
+
+    const SUPERSCRIPTS = { "⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-" };
+
+    function normalizeAnswer(str) {
+      let s = (str || "").trim().toLowerCase().replace(/\s+/g, "");
+      for (const [sup, norm] of Object.entries(SUPERSCRIPTS)) {
+        s = s.replaceAll(sup, "^" + norm);
+      }
+      s = s.replace(/\^\^+/g, "^");
+      return s;
+    }
+
+    const state = {
+      roomCode: "7A-POWERS",
+      studentName: "",
+      teamName: PRESET_TEAMS[0].name,
+      currentQ: 0,
+      selectedRating: 5,
+      view: "lobby"
+    };
+
+    const channel = new BroadcastChannel("powers_team_lab_channel");
+
+    function storageKey() {
+      return "powers_lab_room_" + state.roomCode.toUpperCase();
+    }
+
+    function defaultRoomData() {
+      const teams = {};
+      PRESET_TEAMS.forEach(t => {
+        teams[t.name] = {
+          name: t.name,
+          members: [],
+          score: 0,
+          streak: 0,
+          attempts: 0,
+          correct: 0,
+          solvedIds: [],
+          messages: [
+            { sender: "Coach Bot", time: "Now", text: `Welcome to ${t.name}! Collaborate on exponent laws.` }
+          ]
+        };
+      });
+      return { teams, reflections: [] };
+    }
+
+    function loadRoom() {
+      const raw = localStorage.getItem(storageKey());
+      if (!raw) {
+        const fresh = defaultRoomData();
+        saveRoom(fresh, false);
+        return fresh;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return defaultRoomData();
+      }
+    }
+
+    function saveRoom(data, broadcast = true) {
+      localStorage.setItem(storageKey(), JSON.stringify(data));
+      if (broadcast) {
+        channel.postMessage({ type: "SYNC", roomCode: state.roomCode });
+      }
+    }
+
+    channel.onmessage = (ev) => {
+      if (ev.data && ev.data.roomCode === state.roomCode) {
+        renderAll();
+      }
+    };
+
+    // UI Elements
+    const lobbyView = document.getElementById("lobbyView");
+    const workspaceView = document.getElementById("workspaceView");
+    const teacherView = document.getElementById("teacherView");
+    const teamPresetsEl = document.getElementById("teamPresets");
+
+    function renderTeamPresets() {
+      teamPresetsEl.innerHTML = "";
+      PRESET_TEAMS.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "team-chip" + (state.teamName === t.name ? " selected" : "");
+        btn.innerHTML = `<span>${t.name}</span><span style="color:${t.color};font-weight:800;">●</span>`;
+        btn.onclick = () => {
+          state.teamName = t.name;
+          document.getElementById("customTeam").value = "";
+          renderTeamPresets();
+        };
+        teamPresetsEl.appendChild(btn);
+      });
+    }
+
+    function setView(nextView) {
+      state.view = nextView;
+      lobbyView.classList.toggle("hidden", nextView !== "lobby");
+      workspaceView.classList.toggle("hidden", nextView !== "workspace");
+      teacherView.classList.toggle("hidden", nextView !== "teacher");
+      document.getElementById("btnSwitchView").textContent =
+        nextView === "teacher" ? "Back to Lab" : "Teacher Dashboard";
+      document.getElementById("btnLeaveRoom").classList.toggle("hidden", nextView === "lobby");
+      renderAll();
+    }
+
+    document.getElementById("btnJoinTeam").onclick = () => {
+      const nameInput = document.getElementById("studentName").value.trim();
+      const codeInput = document.getElementById("classCode").value.trim().toUpperCase() || "7A-POWERS";
+      const customTeam = document.getElementById("customTeam").value.trim();
+
+      state.studentName = nameInput || "Student";
+      state.roomCode = codeInput;
+      if (customTeam) state.teamName = customTeam;
+
+      const data = loadRoom();
+      if (!data.teams[state.teamName]) {
+        data.teams[state.teamName] = {
+          name: state.teamName,
+          members: [],
+          score: 0,
+          streak: 0,
+          attempts: 0,
+          correct: 0,
+          solvedIds: [],
+          messages: [{ sender: "System", time: "Now", text: `${state.teamName} created!` }]
+        };
+      }
+      if (!data.teams[state.teamName].members.includes(state.studentName)) {
+        data.teams[state.teamName].members.push(state.studentName);
+      }
+      saveRoom(data);
+      setView("workspace");
+    };
+
+    document.getElementById("btnLeaveRoom").onclick = () => setView("lobby");
+
+    document.getElementById("btnSwitchView").onclick = () => {
+      if (state.view === "teacher") {
+        setView(state.studentName ? "workspace" : "lobby");
+      } else {
+        setView("teacher");
+      }
+    };
+
+    function renderProblem() {
+      const data = loadRoom();
+      const team = data.teams[state.teamName] || { solvedIds: [], score: 0, streak: 0, attempts: 0, correct: 0 };
+      const q = PROBLEMS[state.currentQ];
+
+      document.getElementById("statScore").textContent = team.score;
+      document.getElementById("statSolved").textContent = `${team.solvedIds.length} / ${PROBLEMS.length}`;
+      document.getElementById("statStreak").textContent = `${team.streak} 🔥`;
+      const acc = team.attempts ? Math.round((team.correct / team.attempts) * 100) : 100;
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+
+      const navEl = document.getElementById("problemNav");
+      navEl.innerHTML = "";
+      PROBLEMS.forEach((p, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const isSolved = team.solvedIds.includes(p.id);
+        b.className = "p-pill" + (idx === state.currentQ ? " active" : "") + (isSolved ? " solved" : "");
+        b.textContent = `#${p.id}${isSolved ? " ✓" : ""}`;
+        b.onclick = () => {
+          state.currentQ = idx;
+          document.getElementById("feedbackBanner").className = "feedback-banner";
+          document.getElementById("answerInput").value = "";
+          renderProblem();
+        };
+        navEl.appendChild(b);
+      });
+
+      document.getElementById("qProperty").textContent = q.prop;
+      document.getElementById("qExpression").textContent = q.expr;
+      const banner = document.getElementById("feedbackBanner");
+      if (team.solvedIds.includes(q.id)) {
+        banner.className = "feedback-banner ok";
+        banner.textContent = `✓ Your team already solved #${q.id}! Feel free to try another problem.`;
+      }
+    }
+
+    document.getElementById("btnSubmitAnswer").onclick = () => {
+      const rawAns = document.getElementById("answerInput").value;
+      if (!rawAns.trim()) return;
+
+      const data = loadRoom();
+      const team = data.teams[state.teamName];
+      const q = PROBLEMS[state.currentQ];
+      const banner = document.getElementById("feedbackBanner");
+
+      team.attempts += 1;
+      const normUser = normalizeAnswer(rawAns);
+      const isCorrect = q.answers.some(a => normalizeAnswer(a) === normUser);
+
+      if (isCorrect) {
+        team.correct += 1;
+        if (!team.solvedIds.includes(q.id)) {
+          team.solvedIds.push(q.id);
+          team.streak += 1;
+          const gained = 100 + (team.streak - 1) * 20;
+          team.score += gained;
+          banner.className = "feedback-banner ok";
+          banner.textContent = `Great teamwork! +${gained} pts for ${team.name} (Streak: ${team.streak}).`;
+        } else {
+          banner.className = "feedback-banner ok";
+          banner.textContent = "Correct! That problem is already marked solved for your team.";
+        }
+        saveRoom(data);
+      } else {
+        team.streak = 0;
+        saveRoom(data);
+        banner.className = "feedback-banner err";
+        banner.textContent = `Not quite. Hint: ${q.hint}`;
+      }
+      renderProblem();
+      renderLeaderboard();
+    };
+
+    document.getElementById("btnHint").onclick = () => {
+      const q = PROBLEMS[state.currentQ];
+      const banner = document.getElementById("feedbackBanner");
+      banner.className = "feedback-banner err";
+      banner.textContent = `Hint (${q.prop}): ${q.hint}`;
+    };
+
+    document.getElementById("btnPrevQ").onclick = () => {
+      state.currentQ = (state.currentQ - 1 + PROBLEMS.length) % PROBLEMS.length;
+      document.getElementById("feedbackBanner").className = "feedback-banner";
+      document.getElementById("answerInput").value = "";
+      renderProblem();
+    };
+
+    document.getElementById("btnNextQ").onclick = () => {
+      state.currentQ = (state.currentQ + 1) % PROBLEMS.length;
+      document.getElementById("feedbackBanner").className = "feedback-banner";
+      document.getElementById("answerInput").value = "";
+      renderProblem();
+    };
+
+    document.getElementById("btnSimPeer").onclick = () => {
+      const data = loadRoom();
+      const teamNames = Object.keys(data.teams);
+      const targetName = teamNames.find(n => n !== state.teamName) || state.teamName;
+      const t = data.teams[targetName];
+      t.attempts += 1;
+      t.correct += 1;
+      t.streak += 1;
+      t.score += 100;
+      const unsolved = PROBLEMS.find(p => !t.solvedIds.includes(p.id));
+      if (unsolved) t.solvedIds.push(unsolved.id);
+      saveRoom(data);
+      renderLeaderboard();
+    };
+
+    function renderLeaderboard() {
+      const data = loadRoom();
+      const list = document.getElementById("leaderboardList");
+      const sorted = Object.values(data.teams).sort((a, b) => b.score - a.score);
+      list.innerHTML = "";
+      sorted.forEach((t, idx) => {
+        const div = document.createElement("div");
+        div.className = "leaderboard-item" + (t.name === state.teamName ? " mine" : "");
+        div.innerHTML = `
+          <div>
+            <strong>#${idx + 1} ${t.name}</strong>
+            <div class="muted" style="font-size:0.78rem;">Solved: ${t.solvedIds.length}/${PROBLEMS.length} · Members: ${t.members.length || 1}</div>
+          </div>
+          <strong>${t.score} pts</strong>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function renderChat() {
+      const data = loadRoom();
+      const team = data.teams[state.teamName];
+      const box = document.getElementById("chatBox");
+      if (!team) return;
+      box.innerHTML = "";
+      team.messages.forEach(m => {
+        const item = document.createElement("div");
+        item.className = "chat-msg";
+        item.innerHTML = `<div class="chat-meta">${m.sender} · ${m.time}</div><div>${m.text}</div>`;
+        box.appendChild(item);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById("btnSendChat").onclick = () => {
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const data = loadRoom();
+      const team = data.teams[state.teamName];
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      team.messages.push({ sender: state.studentName || "Student", time: now, text });
+      saveRoom(data);
+      inp.value = "";
+      renderChat();
+    };
+
+    document.querySelectorAll(".rate-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".rate-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.selectedRating = Number(btn.dataset.val);
+      };
+    });
+
+    document.getElementById("btnSaveReflection").onclick = () => {
+      const text = document.getElementById("reflectionText").value.trim();
+      const data = loadRoom();
+      data.reflections.push({
+        student: state.studentName || "Anonymous",
+        team: state.teamName,
+        rating: state.selectedRating,
+        note: text || "(No written comment)"
+      });
+      saveRoom(data);
+      document.getElementById("reflectionStatus").textContent = "Saved!";
+      document.getElementById("reflectionText").value = "";
+    };
+
+    function renderTeacher() {
+      const data = loadRoom();
+      const teams = Object.values(data.teams);
+      document.getElementById("teacherRoomLabel").textContent = state.roomCode;
+      document.getElementById("tActiveTeams").textContent = teams.length;
+      const avgScore = teams.length ? Math.round(teams.reduce((s, t) => s + t.score, 0) / teams.length) : 0;
+      document.getElementById("tAvgScore").textContent = avgScore;
+      document.getElementById("tReflectionsCount").textContent = data.reflections.length;
+      const avgRate = data.reflections.length
+        ? (data.reflections.reduce((s, r) => s + r.rating, 0) / data.reflections.length).toFixed(1) + " / 5"
+        : "—";
+      document.getElementById("tAvgRating").textContent = avgRate;
+
+      const tBody = document.getElementById("teacherTeamsBody");
+      tBody.innerHTML = "";
+      teams.forEach(t => {
+        const acc = t.attempts ? Math.round((t.correct / t.attempts) * 100) + "%" : "—";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${t.name}</strong></td>
+          <td>${t.members.join(", ") || "—"}</td>
+          <td>${t.score}</td>
+          <td>${t.solvedIds.length}/${PROBLEMS.length}</td>
+          <td>${acc}</td>
+        `;
+        tBody.appendChild(tr);
+      });
+
+      const rBody = document.getElementById("teacherReflectionsBody");
+      rBody.innerHTML = "";
+      data.reflections.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.student}</td>
+          <td>${r.team}</td>
+          <td>${r.rating} / 5</td>
+          <td>${r.note}</td>
+        `;
+        rBody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("btnExportCsv").onclick = () => {
+      const data = loadRoom();
+      const rows = [["Team", "Members", "Score", "Solved", "Attempts", "Correct"]];
+      Object.values(data.teams).forEach(t => {
+        rows.push([
+          `"${t.name}"`,
+          `"${t.members.join("; ")}"`,
+          t.score,
+          t.solvedIds.length,
+          t.attempts,
+          t.correct
+        ]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.roomCode}-powers-results.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("btnResetRoom").onclick = () => {
+      const fresh = defaultRoomData();
+      saveRoom(fresh);
+      renderAll();
+    };
+
+    function renderAll() {
+      document.getElementById("topRoomCode").textContent = state.roomCode;
+      const teamPill = document.getElementById("topTeamPill");
+      if (state.view === "workspace" && state.teamName) {
+        teamPill.classList.remove("hidden");
+        document.getElementById("topTeamName").textContent = state.teamName;
+      } else {
+        teamPill.classList.add("hidden");
+      }
+
+      if (state.view === "workspace") {
+        renderProblem();
+        renderLeaderboard();
+        renderChat();
+      } else if (state.view === "teacher") {
+        renderTeacher();
+      }
+    }
+
+    renderTeamPresets();
+    renderAll();
+  </script>
+</body>
+</html>
